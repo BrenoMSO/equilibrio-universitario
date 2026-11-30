@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Equilíbrio Universitário: informativo e ferramentas práticas sobre os impactos da sobrecarga acadêmica e laboral na saúde mental dos estudantes.">
+  <title>Equilíbrio Universitário — Saúde Mental e Rotina Estudantil</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (títulos) e Inter (corpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Link de pular para conteúdo principal (acessibilidade por teclado) -->
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <!-- 1. Cabeçalho Fixo (Navbar) -->
+  <header class="navbar" id="topo">
+    <div class="container navbar__container">
+      <a href="#topo" class="navbar__brand" aria-label="Equilíbrio Universitário — Início">
+        <span class="navbar__logo-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"/>
+            <path d="M5 8l7-3 7 3"/>
+            <path d="M3 14c0 2 1.8 3.5 3.5 3.5S10 16 10 14L6.5 8 3 14z"/>
+            <path d="M14 14c0 2 1.8 3.5 3.5 3.5S21 16 21 14L17.5 8 14 14z"/>
+          </svg>
+        </span>
+        <span class="navbar__brand-text">Equilíbrio Universitário</span>
+      </a>
+
+      <nav class="navbar__nav" id="menu-principal" aria-label="Navegação principal">
+        <ul class="navbar__links">
+          <li><a href="#cenario" class="navbar__link">O Cenário</a></li>
+          <li><a href="#dados" class="navbar__link">Dados</a></li>
+          <li><a href="#saude-mental" class="navbar__link">Saúde Mental</a></li>
+          <li><a href="#dicas" class="navbar__link">Dicas</a></li>
+          <li><a href="#ferramentas" class="navbar__link">Ferramentas</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar__actions">
+        <a href="#apoio" class="btn btn--accent btn--sm navbar__cta">Onde buscar apoio</a>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Alternar para modo escuro"
+          aria-pressed="false"
+          title="Alternar tema claro/escuro"
+        >
+          <!-- Ícone Sol (visível no modo escuro) -->
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <!-- Ícone Lua (visível no modo claro) -->
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="navbar__hamburger"
+          id="menu-toggle"
+          aria-label="Abrir menu de navegação"
+          aria-expanded="false"
+          aria-controls="menu-principal"
+        >
+          <span class="navbar__hamburger-line"></span>
+          <span class="navbar__hamburger-line"></span>
+          <span class="navbar__hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- 2. Capa (Hero) -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="container hero__container">
+        <div class="hero__content">
+          <span class="badge">Saúde Mental &amp; Rotina Estudantil</span>
+          <h1 id="hero-titulo" class="hero__title">Entre a universidade, o trabalho e a vida adulta</h1>
+          <p class="hero__subtitle">
+            Conciliar aulas, prazos, jornada de trabalho e responsabilidades pessoais exige mais do que força de vontade. Este espaço acolhedor reúne dados, sinais de alerta e ferramentas práticas para cuidar da sua saúde mental sem culpa.
+          </p>
+          <div class="hero__buttons">
+            <a href="#cenario" class="btn btn--primary">Conhecer o cenário</a>
+            <a href="#termometro" class="btn btn--secondary">Testar meu nível de sobrecarga</a>
+          </div>
+        </div>
+
+        <!-- Ilustração SVG autoral leve e estilizada -->
+        <div class="hero__illustration" aria-hidden="true">
+          <svg viewBox="0 0 420 360" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+            <!-- Fundo orgânico suave -->
+            <circle cx="215" cy="180" r="145" fill="var(--color-primary-soft)" opacity="0.65"/>
+            <circle cx="115" cy="110" r="42" fill="var(--color-accent-soft)" opacity="0.6"/>
+            <circle cx="325" cy="245" r="32" fill="var(--color-primary-soft)" opacity="0.9"/>
+
+            <!-- Mesa / Base de apoio -->
+            <rect x="65" y="286" width="290" height="10" rx="5" fill="var(--color-primary)" opacity="0.25"/>
+
+            <!-- Silhueta estilizada do estudante meditando/equilibrando -->
+            <!-- Cabeça -->
+            <circle cx="210" cy="128" r="26" fill="var(--color-primary)"/>
+            <!-- Detalhe de cabelo/coque -->
+            <circle cx="226" cy="108" r="11" fill="var(--color-primary-dark)"/>
+            <!-- Tronco -->
+            <path d="M174 222C174 186 189 164 210 164C231 164 246 186 246 222V256H174V222Z" fill="var(--color-primary)"/>
+            <!-- Gola / detalhe camisa -->
+            <path d="M196 166L210 182L224 166" stroke="var(--color-surface)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Pernas cruzadas estilizadas -->
+            <rect x="148" y="248" width="124" height="24" rx="12" fill="var(--color-primary-dark)"/>
+
+            <!-- Braços abertos em equilíbrio -->
+            <path d="M178 186C152 192 128 184 106 172" stroke="var(--color-primary)" stroke-width="14" stroke-linecap="round"/>
+            <path d="M242 186C268 192 292 184 314 172" stroke="var(--color-primary)" stroke-width="14" stroke-linecap="round"/>
+
+            <!-- Elemento 1 (Esquerda): Pilha de Livros -->
+            <g class="float-slow">
+              <rect x="74" y="138" width="56" height="14" rx="4" fill="var(--color-accent)"/>
+              <rect x="80" y="122" width="48" height="14" rx="4" fill="var(--color-surface)" stroke="var(--color-primary)" stroke-width="2"/>
+              <line x1="88" y1="129" x2="118" y2="129" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"/>
+              <rect x="86" y="108" width="40" height="12" rx="3" fill="var(--color-primary-light)"/>
+            </g>
+
+            <!-- Elemento 2 (Direita): Notebook -->
+            <g class="float-medium">
+              <rect x="288" y="114" width="58" height="40" rx="5" fill="var(--color-surface)" stroke="var(--color-primary-dark)" stroke-width="2.5"/>
+              <rect x="295" y="121" width="44" height="24" rx="2" fill="var(--color-primary-soft)"/>
+              <path d="M280 156H354L346 164H288L280 156Z" fill="var(--color-primary-dark)"/>
+            </g>
+
+            <!-- Elemento 3 (Topo Esquerda): Relógio -->
+            <g class="float-medium">
+              <circle cx="136" cy="72" r="21" fill="var(--color-surface)" stroke="var(--color-accent)" stroke-width="3"/>
+              <polyline points="136 60 136 72 145 76" stroke="var(--color-text)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+
+            <!-- Elemento 4 (Topo Direita): Xícara de Café -->
+            <g class="float-slow">
+              <path d="M274 68H302V84C302 91.7 295.7 98 288 98C280.3 98 274 91.7 274 84V68Z" fill="var(--color-surface)" stroke="var(--color-accent)" stroke-width="2.5"/>
+              <path d="M302 72H307C310.3 72 313 74.7 313 78C313 81.3 310.3 84 307 84H302" stroke="var(--color-accent)" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Vapor suave -->
+              <path d="M282 58C282 54 285 52 285 48" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M293 58C293 54 296 52 296 48" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <!-- Folhinha decorativa de calma/equilíbrio -->
+            <path d="M210 56C222 56 230 66 230 76C220 76 210 68 210 56Z" fill="var(--color-primary)" opacity="0.7"/>
+            <path d="M210 56C198 56 190 66 190 76C200 76 210 68 210 56Z" fill="var(--color-primary-light)" opacity="0.9"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. A Tripla Jornada (#cenario) -->
+    <section id="cenario" class="section" aria-labelledby="cenario-titulo">
+      <div class="container">
+        <div class="section__header">
+          <h2 id="cenario-titulo" class="section__title">A Tripla Jornada</h2>
+          <p class="section__subtitle">
+            Para grande parte dos universitários brasileiros, estudar não é a única ocupação. O acúmulo de papéis cria uma pressão contínua em que o descanso parece um luxo — e não uma necessidade básica.
+          </p>
+        </div>
+
+        <div class="cards-grid cards-grid--3">
+          <!-- Card 1: Universidade -->
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <h3 class="card__title">Universidade</h3>
+            <p class="card__text">
+              Prazos apertados de trabalhos, semanas intensas de provas, horas complementares, estágio obrigatório e a cobrança constante pelo TCC e por notas altas.
+            </p>
+          </article>
+
+          <!-- Card 2: Trabalho -->
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+              </svg>
+            </div>
+            <h3 class="card__title">Trabalho</h3>
+            <p class="card__text">
+              Jornadas de 6 a 8 horas diárias, metas, deslocamento no trânsito ou transporte público e o cansaço físico e mental acumulado antes mesmo de chegar à sala de aula.
+            </p>
+          </article>
+
+          <!-- Card 3: Vida Adulta -->
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <h3 class="card__title">Vida Adulta</h3>
+            <p class="card__text">
+              Contas para pagar, tarefas domésticas, cuidados com a família, imprevistos financeiros e a culpa silenciosa por sentir que não está dando conta de tudo.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. O Retrato em Números (#dados) -->
+    <section id="dados" class="section section--alt" aria-labelledby="dados-titulo">
+      <div class="container">
+        <div class="section__header">
+          <h2 id="dados-titulo" class="section__title">O Retrato em Números</h2>
+          <p class="section__subtitle">
+            Você não está sozinho nessa exaustão. Levantamentos nacionais e internacionais mostram como a sobrecarga impacta diretamente o cotidiano estudantil.
+          </p>
+        </div>
+
+        <div class="cards-grid cards-grid--4" id="stats-grid">
+          <article class="stat-card">
+            <div class="stat-card__number">83,5%</div>
+            <h3 class="stat-card__label">Dificuldades emocionais</h3>
+            <p class="stat-card__desc">
+              dos estudantes de graduação relatam algum tipo de dificuldade emocional que interfere no desempenho acadêmico.
+            </p>
+            <div class="progress-bar" role="progressbar" aria-valuenow="83.5" aria-valuemin="0" aria-valuemax="100" aria-label="83,5 por cento">
+              <div class="progress-bar__fill" data-progress="83.5"></div>
+            </div>
+            <span class="stat-card__source">Fonte: FONAPRACE / ANDIFES</span>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card__number">63,6%</div>
+            <h3 class="stat-card__label">Sinais de ansiedade</h3>
+            <p class="stat-card__desc">
+              apresentam sintomas de ansiedade frequente ligada à pressão por resultados, prazos e incertezas profissionais.
+            </p>
+            <div class="progress-bar" role="progressbar" aria-valuenow="63.6" aria-valuemin="0" aria-valuemax="100" aria-label="63,6 por cento">
+              <div class="progress-bar__fill" data-progress="63.6"></div>
+            </div>
+            <span class="stat-card__source">Fonte: FONAPRACE</span>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card__number">54%</div>
+            <h3 class="stat-card__label">Estudam e trabalham</h3>
+            <p class="stat-card__desc">
+              dos universitários brasileiros conciliam o ensino superior com trabalho formal, informal ou estágio remunerado.
+            </p>
+            <div class="progress-bar" role="progressbar" aria-valuenow="54" aria-valuemin="0" aria-valuemax="100" aria-label="54 por cento">
+              <div class="progress-bar__fill" data-progress="54"></div>
+            </div>
+            <span class="stat-card__source">Fonte: IBGE (PNAD Contínua)</span>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card__number">35%</div>
+            <h3 class="stat-card__label">Impacto global na saúde</h3>
+            <p class="stat-card__desc">
+              dos universitários avaliados em estudos globais da OMS preenchem critérios para ao menos um transtorno de saúde mental.
+            </p>
+            <div class="progress-bar" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100" aria-label="35 por cento">
+              <div class="progress-bar__fill" data-progress="35"></div>
+            </div>
+            <span class="stat-card__source">Fonte: OMS (World Mental Health)</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Sinais e Impactos na Saúde Mental (#saude-mental) -->
+    <section id="saude-mental" class="section" aria-labelledby="saude-mental-titulo">
+      <div class="container">
+        <div class="section__header">
+          <h2 id="saude-mental-titulo" class="section__title">Sinais e Impactos na Saúde Mental</h2>
+          <p class="section__subtitle">
+            Quando o corpo e a mente permanecem em estado de alerta por meses seguidos, alguns sinais começam a aparecer. Clique em cada item para entender melhor.
+          </p>
+        </div>
+
+        <div class="accordion" id="accordion-saude">
+          <!-- Acordeão 1 -->
+          <div class="accordion__item">
+            <h3 class="accordion__heading">
+              <button
+                type="button"
+                class="accordion__trigger"
+                aria-expanded="false"
+                aria-controls="acc-panel-1"
+                id="acc-btn-1"
+              >
+                <span class="accordion__title-wrap">
+                  <span class="accordion__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+                    </svg>
+                  </span>
+                  Esgotamento (Burnout acadêmico e laboral)
+                </span>
+                <svg class="accordion__chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="acc-panel-1" role="region" aria-labelledby="acc-btn-1" hidden>
+              <div class="accordion__content">
+                <p>
+                  Mais do que um cansaço passageiro, o esgotamento acontece quando a energia física e emocional se esgota de forma crônica. Surge uma sensação de distanciamento das aulas e do trabalho, queda de rendimento e a impressão de que nenhum esforço é suficiente.
+                </p>
+                <p>
+                  <strong>Como costuma aparecer:</strong> dificuldade extrema para iniciar tarefas simples, irritabilidade e perda de sentido no curso ou na profissão.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Acordeão 2 -->
+          <div class="accordion__item">
+            <h3 class="accordion__heading">
+              <button
+                type="button"
+                class="accordion__trigger"
+                aria-expanded="false"
+                aria-controls="acc-panel-2"
+                id="acc-btn-2"
+              >
+                <span class="accordion__title-wrap">
+                  <span class="accordion__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                    </svg>
+                  </span>
+                  Ansiedade e hipervigilância
+                </span>
+                <svg class="accordion__chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="acc-panel-2" role="region" aria-labelledby="acc-btn-2" hidden>
+              <div class="accordion__content">
+                <p>
+                  A mente permanece constantemente "ligada", antecipando problemas, prazos e possíveis falhas. Mesmo nos momentos livres, o estudante sente uma urgência desconfortável, como se tivesse esquecido alguma entrega importante.
+                </p>
+                <p>
+                  <strong>Como costuma aparecer:</strong> coração acelerado ao checar mensagens ou o portal acadêmico, tensão muscular nos ombros e dificuldade de relaxar aos fins de semana.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Acordeão 3 -->
+          <div class="accordion__item">
+            <h3 class="accordion__heading">
+              <button
+                type="button"
+                class="accordion__trigger"
+                aria-expanded="false"
+                aria-controls="acc-panel-3"
+                id="acc-btn-3"
+              >
+                <span class="accordion__title-wrap">
+                  <span class="accordion__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                  </span>
+                  Privação de sono
+                </span>
+                <svg class="accordion__chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="acc-panel-3" role="region" aria-labelledby="acc-btn-3" hidden>
+              <div class="accordion__content">
+                <p>
+                  Para fazer o dia render, o sono costuma ser a primeira coisa sacrificada. Dormir poucas horas prejudica a consolidação da memória, reduz a atenção em aula e amplifica a sensibilidade ao estresse no dia seguinte.
+                </p>
+                <p>
+                  <strong>Como costuma aparecer:</strong> acordar já cansado, depender de cafeína em excesso, ter sono fragmentado ou demorar para pegar no sono pensando nas pendências.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Acordeão 4 -->
+          <div class="accordion__item">
+            <h3 class="accordion__heading">
+              <button
+                type="button"
+                class="accordion__trigger"
+                aria-expanded="false"
+                aria-controls="acc-panel-4"
+                id="acc-btn-4"
+              >
+                <span class="accordion__title-wrap">
+                  <span class="accordion__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                      <circle cx="9" cy="7" r="4"/>
+                      <line x1="23" y1="11" x2="17" y2="11"/>
+                    </svg>
+                  </span>
+                  Isolamento social e culpa
+                </span>
+                <svg class="accordion__chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="acc-panel-4" role="region" aria-labelledby="acc-btn-4" hidden>
+              <div class="accordion__content">
+                <p>
+                  A falta de tempo leva ao afastamento gradual de amigos, família e momentos de prazer. Quando o estudante finalmente para para descansar, surge a culpa por "não estar produzindo", criando um ciclo difícil de quebrar.
+                </p>
+                <p>
+                  <strong>Como costuma aparecer:</strong> recusar convites com frequência, sentir que está ficando para trás em relação aos colegas e se cobrar por pausas legítimas.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Termômetro da Rotina (Seção Interativa de Autoavaliação) -->
+    <section id="termometro" class="section section--alt" aria-labelledby="termometro-titulo">
+      <div class="container">
+        <div class="section__header">
+          <h2 id="termometro-titulo" class="section__title">Termômetro da Rotina</h2>
+          <p class="section__subtitle">
+            Responda a 5 perguntas rápidas sobre as suas últimas duas semanas para refletir sobre como está o peso da sua rotina atual.
+          </p>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-disclaimer" role="note">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <p>
+              <strong>Aviso importante:</strong> esta ferramenta tem caráter exclusivamente educativo e reflexivo. Ela não substitui diagnóstico, avaliação clínica ou acompanhamento com profissionais de saúde mental.
+            </p>
+          </div>
+
+          <form id="quiz-form" class="quiz-form" novalidate>
+            <!-- Pergunta 1 -->
+            <fieldset class="quiz-question">
+              <legend class="quiz-question__legend">1. Você tem sacrificado horas de sono para dar conta de trabalhos, estudos ou demandas do trabalho?</legend>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q1" value="0" required><span>Nunca</span></label>
+                <label class="quiz-option"><input type="radio" name="q1" value="1"><span>Às vezes</span></label>
+                <label class="quiz-option"><input type="radio" name="q1" value="2"><span>Frequentemente</span></label>
+                <label class="quiz-option"><input type="radio" name="q1" value="3"><span>Sempre</span></label>
+              </div>
+            </fieldset>
+
+            <!-- Pergunta 2 -->
+            <fieldset class="quiz-question">
+              <legend class="quiz-question__legend">2. Sente que os prazos da faculdade e as metas do trabalho se atropelam, gerando sensação de perda de controle?</legend>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q2" value="0" required><span>Nunca</span></label>
+                <label class="quiz-option"><input type="radio" name="q2" value="1"><span>Às vezes</span></label>
+                <label class="quiz-option"><input type="radio" name="q2" value="2"><span>Frequentemente</span></label>
+                <label class="quiz-option"><input type="radio" name="q2" value="3"><span>Sempre</span></label>
+              </div>
+            </fieldset>
+
+            <!-- Pergunta 3 -->
+            <fieldset class="quiz-question">
+              <legend class="quiz-question__legend">3. Quando consegue ter um momento de lazer ou descanso, você sente culpa por não estar estudando ou produzindo?</legend>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q3" value="0" required><span>Nunca</span></label>
+                <label class="quiz-option"><input type="radio" name="q3" value="1"><span>Às vezes</span></label>
+                <label class="quiz-option"><input type="radio" name="q3" value="2"><span>Frequentemente</span></label>
+                <label class="quiz-option"><input type="radio" name="q3" value="3"><span>Sempre</span></label>
+              </div>
+            </fieldset>
+
+            <!-- Pergunta 4 -->
+            <fieldset class="quiz-question">
+              <legend class="quiz-question__legend">4. Acorda sentindo cansaço físico ou mental intenso mesmo após uma noite de descanso?</legend>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q4" value="0" required><span>Nunca</span></label>
+                <label class="quiz-option"><input type="radio" name="q4" value="1"><span>Às vezes</span></label>
+                <label class="quiz-option"><input type="radio" name="q4" value="2"><span>Frequentemente</span></label>
+                <label class="quiz-option"><input type="radio" name="q4" value="3"><span>Sempre</span></label>
+              </div>
+            </fieldset>
+
+            <!-- Pergunta 5 -->
+            <fieldset class="quiz-question">
+              <legend class="quiz-question__legend">5. Tem deixado de encontrar amigos, familiares ou de fazer atividades que gosta por falta de tempo ou energia?</legend>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q5" value="0" required><span>Nunca</span></label>
+                <label class="quiz-option"><input type="radio" name="q5" value="1"><span>Às vezes</span></label>
+                <label class="quiz-option"><input type="radio" name="q5" value="2"><span>Frequentemente</span></label>
+                <label class="quiz-option"><input type="radio" name="q5" value="3"><span>Sempre</span></label>
+              </div>
+            </fieldset>
+
+            <p id="quiz-error" class="quiz-error" role="alert" hidden>
+              Por favor, responda a todas as 5 perguntas para visualizar o resultado.
+            </p>
+
+            <div class="quiz-actions">
+              <button type="submit" class="btn btn--primary">Ver meu resultado</button>
+            </div>
+          </form>
+
+          <!-- Resultado do Termômetro -->
+          <div id="quiz-result" class="quiz-result" hidden aria-live="polite">
+            <div class="quiz-result__badge" id="quiz-result-badge">Nível</div>
+            <h3 class="quiz-result__title" id="quiz-result-title"></h3>
+            <p class="quiz-result__text" id="quiz-result-text"></p>
+            <div class="quiz-result__actions">
+              <a href="#dicas" class="btn btn--primary" id="quiz-result-cta">Ir para dicas recomendadas</a>
+              <button type="button" class="btn btn--secondary" id="quiz-reset">Refazer o teste</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Organização, Tempo e Autocuidado (#dicas) -->
+    <section id="dicas" class="section" aria-labelledby="dicas-titulo">
+      <div class="container">
+        <div class="section__header">
+          <h2 id="dicas-titulo" class="section__title">Organização, Tempo e Autocuidado</h2>
+          <p class="section__subtitle">
+            Pequenos ajustes possíveis para uma rotina real — sem fórmulas mágicas de produtividade tóxica.
+          </p>
+        </div>
+
+        <div class="tabs">
+          <div class="tabs__list" role="tablist" aria-label="Categorias de dicas práticas">
+            <button
+              type="button"
+              class="tabs__btn is-active"
+              role="tab"
+              id="tab-btn-tempo"
+              aria-selected="true"
+              aria-controls="tab-panel-tempo"
+            >
+              Gerenciamento de Tempo
+            </button>
+            <button
+              type="button"
+              class="tabs__btn"
+              role="tab"
+              id="tab-btn-rotina"
+              aria-selected="false"
+              aria-controls="tab-panel-rotina"
+              tabindex="-1"
+            >
+              Organização da Rotina
+            </button>
+            <button
+              type="button"
+              class="tabs__btn"
+              role="tab"
+              id="tab-btn-autocuidado"
+              aria-selected="false"
+              aria-controls="tab-panel-autocuidado"
+              tabindex="-1"
+            >
+              Autocuidado Possível
+            </button>
+          </div>
+
+          <!-- Aba 1: Gerenciamento de Tempo + Timer Pomodoro -->
+          <div class="tabs__panel is-active" role="tabpanel" id="tab-panel-tempo" aria-labelledby="tab-btn-tempo">
+            <div class="tab-tempo-layout">
+              <div class="tips-list">
+                <article class="tip-card">
+                  <h3 class="tip-card__title">Técnica Pomodoro</h3>
+                  <p class="tip-card__text">
+                    Alterne blocos de <strong>25 minutos de foco total</strong> com <strong>5 minutos de pausa real</strong> (levante-se, beba água, alongue). Isso reduz a resistência para começar tarefas difíceis.
+                  </p>
+                </article>
+                <article class="tip-card">
+                  <h3 class="tip-card__title">Matriz de Eisenhower</h3>
+                  <p class="tip-card__text">
+                    Separe o que é <em>urgente e importante</em> (provas de amanhã) do que é <em>importante, mas não urgente</em> (leitura do TCC), evitando viver apenas apagando incêndios.
+                  </p>
+                </article>
+                <article class="tip-card">
+                  <h3 class="tip-card__title">Time Blocking</h3>
+                  <p class="tip-card__text">
+                    Reserve blocos fixos na agenda para estudar, trabalhar e descansar. Quando o descanso tem horário marcado, a culpa diminui.
+                  </p>
+                </article>
+              </div>
+
+              <!-- Timer Pomodoro funcional integrado -->
+              <div class="pomodoro-card" aria-label="Timer Pomodoro">
+                <div class="pomodoro-card__header">
+                  <span class="pomodoro-card__label">Timer Pomodoro</span>
+                  <div class="pomodoro-modes" role="group" aria-label="Selecionar ciclo do Pomodoro">
+                    <button type="button" class="pomodoro-mode is-active" data-mode="focus" aria-pressed="true">Foco (25m)</button>
+                    <button type="button" class="pomodoro-mode" data-mode="break" aria-pressed="false">Pausa (5m)</button>
+                  </div>
+                </div>
+
+                <div class="pomodoro-display" id="pomodoro-display" aria-live="off">25:00</div>
+                <p class="pomodoro-status" id="pomodoro-status" aria-live="polite">
+                  Pronto para iniciar um bloco de foco.
+                </p>
+
+                <div class="pomodoro-controls">
+                  <button type="button" class="btn btn--primary btn--sm" id="pomodoro-start">Iniciar</button>
+                  <button type="button" class="btn btn--secondary btn--sm" id="pomodoro-pause" disabled>Pausar</button>
+                  <button type="button" class="btn btn--ghost btn--sm" id="pomodoro-reset">Resetar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Aba 2: Organização da Rotina -->
+          <div class="tabs__panel" role="tabpanel" id="tab-panel-rotina" aria-labelledby="tab-btn-rotina" hidden>
+            <div class="cards-grid cards-grid--3">
+              <article class="tip-card">
+                <h3 class="tip-card__title">Planejamento semanal realista</h3>
+                <p class="tip-card__text">
+                  Antes de preencher cada hora livre com estudos, mapeie primeiro seus horários fixos de trabalho, aula, deslocamento e sono. Planeje apenas o que cabe de verdade.
+                </p>
+              </article>
+              <article class="tip-card">
+                <h3 class="tip-card__title">Quebra em microtarefas</h3>
+                <p class="tip-card__text">
+                  Troque "Fazer o trabalho da disciplina" por passos pequenos como "Ler 5 páginas do artigo" ou "Montar os tópicos da introdução". Passos menores geram menos paralisia.
+                </p>
+              </article>
+              <article class="tip-card">
+                <h3 class="tip-card__title">Definição de limites</h3>
+                <p class="tip-card__text">
+                  Sempre que possível, estabeleça um horário limite à noite para fechar cadernos e notificações. Dizer "não" a demandas extras protege o que já está em andamento.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Aba 3: Autocuidado Possível -->
+          <div class="tabs__panel" role="tabpanel" id="tab-panel-autocuidado" aria-labelledby="tab-btn-autocuidado" hidden>
+            <div class="cards-grid cards-grid--2">
+              <article class="tip-card">
+                <h3 class="tip-card__title">Higiene do sono</h3>
+                <p class="tip-card__text">
+                  Reduza a luz das telas 30 minutos antes de deitar e tente manter horários parecidos para acordar. Dormir bem sustenta a memória e o equilíbrio emocional.
+                </p>
+              </article>
+              <article class="tip-card">
+                <h3 class="tip-card__title">Pausas sem tela</h3>
+                <p class="tip-card__text">
+                  Rolar redes sociais no intervalo não descansa o cérebro. Experimente olhar pela janela, respirar fundo por 2 minutos ou tomar um copo de água longe do celular.
+                </p>
+              </article>
+              <article class="tip-card">
+                <h3 class="tip-card__title">Alimentação mínima organizada</h3>
+                <p class="tip-card__text">
+                  Não precisa de receitas complexas: ter frutas, castanhas ou lanches simples na mochila evita passar o turno inteiro em jejum ou só à base de café.
+                </p>
+              </article>
+              <article class="tip-card">
+                <h3 class="tip-card__title">Lazer sem culpa</h3>
+                <p class="tip-card__text">
+                  Conversar com amigos, ouvir música ou assistir a um episódio de série não é perda de tempo — é manutenção da sua saúde mental para continuar a caminhada.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Caixa de Ferramentas (#ferramentas) -->
+    <section id="ferramentas" class="section section--alt" aria-labelledby="ferramentas-titulo">
+      <div class="container">
+        <div class="section__header">
+          <h2 id="ferramentas-titulo" class="section__title">Caixa de Ferramentas</h2>
+          <p class="section__subtitle">
+            Aplicativos gratuitos e simples que ajudam a tirar as pendências da cabeça e colocá-las em um lugar confiável.
+          </p>
+        </div>
+
+        <div class="cards-grid cards-grid--3">
+          <!-- Ferramenta 1: Google Agenda -->
+          <article class="tool-card">
+            <div class="tool-card__header">
+              <span class="tool-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+              </span>
+              <h3 class="tool-card__title">Google Agenda</h3>
+            </div>
+            <p class="tool-card__profile"><strong>Ideal para:</strong> visualizar horários fixos de trabalho, aulas e provas no mês.</p>
+            <p class="tool-card__tip">
+              <strong>Dica prática:</strong> crie blocos de tempo com cores diferentes por categoria (ex.: azul para aulas, verde para descanso, terracota para provas).
+            </p>
+            <a href="https://calendar.google.com" target="_blank" rel="noopener noreferrer" class="tool-card__link">
+              Acessar Google Agenda
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+          </article>
+
+          <!-- Ferramenta 2: Trello -->
+          <article class="tool-card">
+            <div class="tool-card__header">
+              <span class="tool-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                  <rect x="7" y="7" width="3" height="9"/>
+                  <rect x="14" y="7" width="3" height="5"/>
+                </svg>
+              </span>
+              <h3 class="tool-card__title">Trello</h3>
+            </div>
+            <p class="tool-card__profile"><strong>Ideal para:</strong> acompanhar projetos longos, disciplinas e etapas do TCC.</p>
+            <p class="tool-card__tip">
+              <strong>Dica prática:</strong> monte um quadro simples com três colunas: <em>A Fazer</em>, <em>Fazendo</em> e <em>Entregue</em> para visualizar seu progresso real.
+            </p>
+            <a href="https://trello.com" target="_blank" rel="noopener noreferrer" class="tool-card__link">
+              Acessar Trello
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+          </article>
+
+          <!-- Ferramenta 3: Todoist -->
+          <article class="tool-card">
+            <div class="tool-card__header">
+              <span class="tool-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 11 12 14 22 4"/>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+              </span>
+              <h3 class="tool-card__title">Todoist</h3>
+            </div>
+            <p class="tool-card__profile"><strong>Ideal para:</strong> quem precisa anotar tarefas rápidas no meio do dia sem esquecer.</p>
+            <p class="tool-card__tip">
+              <strong>Dica prática:</strong> use a captura rápida com datas (ex.: "Enviar resumo sexta 18h") e receba lembretes sem depender da memória.
+            </p>
+            <a href="https://todoist.com" target="_blank" rel="noopener noreferrer" class="tool-card__link">
+              Acessar Todoist
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Espaço de Acolhimento — Clínica Escola da Unex Itabuna (#apoio) -->
+    <section id="apoio" class="section section--support" aria-labelledby="apoio-titulo">
+      <div class="container">
+        <div class="section__header">
+          <span class="badge">Acolhimento e Cuidado</span>
+          <h2 id="apoio-titulo" class="section__title">Espaço de Acolhimento — Clínica Escola da Unex Itabuna</h2>
+          <p class="section__subtitle">
+            Pedir ajuda é um passo de coragem, não de fraqueza. O acompanhamento psicológico oferece escuta qualificada, sigilosa e acessível para atravessar momentos de sobrecarga com mais amparo.
+          </p>
+        </div>
+
+        <div class="support-grid">
+          <div class="support-info">
+            <h3 class="support-info__title">Informações para atendimento</h3>
+            <p class="support-info__desc">
+              A Clínica Escola oferece atendimento psicológico à comunidade acadêmica e externa, conduzido por estagiários supervisionados por professores especialistas.
+            </p>
+
+            <dl class="support-list">
+              <div class="support-list__item">
+                <dt>Endereço:</dt>
+                <dd>[Inserir endereço completo da Clínica Escola Unex Itabuna]</dd>
+              </div>
+              <div class="support-list__item">
+                <dt>Horários de atendimento:</dt>
+                <dd>[Inserir dias e horários oficiais]</dd>
+              </div>
+              <div class="support-list__item">
+                <dt>Contato e Agendamento:</dt>
+                <dd>[Inserir telefone, WhatsApp ou link de triagem]</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Espaço reservado para mapa incorporado do Google Maps -->
+          <div class="support-map">
+            <div class="map-placeholder" aria-label="Espaço reservado para mapa da Clínica Escola Unex Itabuna">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <p class="map-placeholder__title">Mapa de Localização — Unex Itabuna</p>
+              <p class="map-placeholder__note">
+                [Espaço reservado para incorporar o iframe do Google Maps com o endereço oficial]
+              </p>
+              <!-- Exemplo de iframe pronto para uso futuro:
+              <iframe src="URL_DO_GOOGLE_MAPS" title="Mapa Clínica Escola Unex Itabuna" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Faixa de apoio imediato (CVV) -->
+        <aside class="cvv-banner" aria-label="Apoio emocional imediato">
+          <div class="cvv-banner__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </div>
+          <div class="cvv-banner__content">
+            <strong>Precisa conversar agora?</strong> O <strong>CVV (Centro de Valorização da Vida)</strong> oferece apoio emocional gratuito, sigiloso e disponível 24 horas por dia pelo telefone <strong>Ligue 188</strong> ou chat em <a href="https://cvv.org.br" target="_blank" rel="noopener noreferrer">cvv.org.br</a>.
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. Rodapé (Footer) -->
+  <footer class="footer">
+    <div class="container footer__container">
+      <div class="footer__info">
+        <p class="footer__brand"><strong>Equilíbrio Universitário</strong></p>
+        <p class="footer__credits">
+          Projeto de extensão / informativo desenvolvido por: [Inserir nomes dos integrantes da equipe] — Curso: [Inserir curso] — Semestre: [Inserir semestre] — Instituição: [Inserir instituição / Unex Itabuna].
+        </p>
+      </div>
+
+      <div class="footer__actions">
+        <button type="button" class="btn btn--secondary btn--sm" id="open-references-btn">
+          Referências Bibliográficas
+        </button>
+        <a href="#topo" class="btn btn--ghost btn--sm">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Referências Bibliográficas -->
+  <div
+    class="modal-backdrop"
+    id="references-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-titulo"
+    hidden
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-titulo" class="modal-title">Referências Bibliográficas</h2>
+        <button type="button" class="modal-close" id="close-references-btn" aria-label="Fechar modal de referências">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <ul class="references-list">
+          <li>
+            <strong>FONAPRACE / ANDIFES.</strong> V Pesquisa Nacional de Perfil Socioeconômico e Cultural dos(as) Graduandos(as) das IFES. Brasília, 2019.
+          </li>
+          <li>
+            <strong>IBGE — Instituto Brasileiro de Geografia e Estatística.</strong> Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD Contínua): Educação e Trabalho. Rio de Janeiro, 2023.
+          </li>
+          <li>
+            <strong>OMS — Organização Mundial da Saúde.</strong> World Mental Health International College Student (WMH-ICS) Initiative. Genebra, 2018.
+          </li>
+          <li>
+            <strong>CVV — Centro de Valorização da Vida.</strong> Informações sobre apoio emocional e prevenção. Disponível em: <em>cvv.org.br</em>.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
